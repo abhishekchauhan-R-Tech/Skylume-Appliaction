@@ -551,7 +551,6 @@ searchBtn.addEventListener("click", () => {
     checkWeather(search.value.trim());
 });
 
-
 // Enter Key
 search.addEventListener("keydown", (event) => {
 
