@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skylume – Weather Analytics Dashboard</title>
+  <link rel="icon" href="assets/images/sun.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-dash" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="9" rx="2" />
+      <rect x="14" y="3" width="7" height="5" rx="2" />
+      <rect x="14" y="12" width="7" height="9" rx="2" />
+      <rect x="3" y="16" width="7" height="5" rx="2" />
+    </symbol>
+    <symbol id="ic-cloud" viewBox="0 0 24 24">
+      <path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4 4 0 0 1 0 8.5z" />
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24">
+      <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" />
+    </symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
+    </symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24">
+      <path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z" />
+      <path d="M10 21h4" />
+    </symbol>
+    <symbol id="ic-thermo" viewBox="0 0 24 24">
+      <path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z" />
+    </symbol>
+    <symbol id="ic-wind" viewBox="0 0 24 24">
+      <path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" />
+    </symbol>
+    <symbol id="ic-rain" viewBox="0 0 24 24">
+      <path d="M7 14a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 5.5a4 4 0 0 1 0 8.5zM8 17l-1 3M12 17l-1 3M16 17l-1 3" />
+    </symbol>
+    <symbol id="ic-drops" viewBox="0 0 24 24">
+      <path d="M8 3s5 5 5 8.5a5 5 0 0 1-10 0C3 8 8 3 8 3zM17 12s3.5 3.5 3.5 6a3.5 3.5 0 0 1-7 0c0-2.5 3.5-6 3.5-6z" />
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" />
+    </symbol>
+    <symbol id="ic-sunrise" viewBox="0 0 24 24">
+      <path d="M5 18a7 7 0 0 1 14 0M12 5v5M9 8l3-3 3 3M2 21h20" />
+    </symbol>
+    <symbol id="ic-sunset" viewBox="0 0 24 24">
+      <path d="M5 18a7 7 0 0 1 14 0M12 10V5M9 7l3 3 3-3M2 21h20" />
+    </symbol>
+    <symbol id="il-storm" viewBox="0 0 64 64">
+      <path d="M18 40a10 10 0 0 1-1-19.9A14 14 0 0 1 44 17a11 11 0 0 1 2 23z" fill="#fff" stroke="#C9CCFF"
+        stroke-width="2" />
+      <path d="M33 36l-7 12h6l-3 11 11-15h-7l4-8z" fill="#FFC83D" />
+    </symbol>
+    <symbol id="il-partly" viewBox="0 0 64 64">
+      <circle cx="24" cy="24" r="11" fill="#FFC83D" />
+      <path d="M22 52a9 9 0 0 1-.5-18A12 12 0 0 1 45 31a10 10 0 0 1 1 21z" fill="#fff" stroke="#C9D8FF"
+        stroke-width="2" />
+    </symbol>
+    <symbol id="il-sun" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="13" fill="#FFB020" />
+      <g stroke="#FFC83D" stroke-width="4" stroke-linecap="round">
+        <path d="M32 6v6M32 52v6M6 32h6M52 32h6M14 14l4 4M46 46l4 4M14 50l4-4M46 18l4-4" />
+      </g>
+    </symbol>
+    <symbol id="il-cloud" viewBox="0 0 64 64">
+      <path d="M20 48a10 10 0 0 1-1-19.9A14 14 0 0 1 46 26a11 11 0 0 1 1 22z" fill="#fff" stroke="#C9D8FF"
+        stroke-width="2" />
+    </symbol>
+    <symbol id="il-rain" viewBox="0 0 64 64">
+      <path d="M20 40a10 10 0 0 1-1-19.9A14 14 0 0 1 46 18a11 11 0 0 1 1 22z" fill="#fff" stroke="#C9D8FF"
+        stroke-width="2" />
+      <g stroke="#38B6FF" stroke-width="3.5" stroke-linecap="round">
+        <path d="M22 47l-3 8M33 47l-3 8M44 47l-3 8" />
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- A. Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="logo" aria-label="Atmosly home">H</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#" class="active" title="Dashboard" aria-label="Dashboard"><svg class="icon" aria-hidden="true">
+            <use href="#ic-dash" />
+          </svg></a>
+        <a href="#" title="Weather" aria-label="Weather"><svg class="icon" aria-hidden="true">
+            <use href="#ic-cloud" />
+          </svg></a>
+        <a href="#" title="Locations" aria-label="Locations"><svg class="icon" aria-hidden="true">
+            <use href="#ic-pin" />
+          </svg></a>
+        <a href="#" title="Settings" aria-label="Settings" id="theme-toggle">
+          <svg class="icon" aria-hidden="true">
+            <use href="#ic-gear" />
+          </svg>
+        </a>
+        <a href="#" class="profile-link" title="Profile" aria-label="Profile"><svg class="icon" aria-hidden="true">
+            <use href="#ic-user" />
+          </svg></a>
+      </nav>
+    </aside>
+
+    <!-- B. Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="location">
+          <svg class="icon" aria-hidden="true">
+            <use href="#ic-pin" />
+          </svg>
+          <div>
+            <span class="muted">Current location</span>
+            <strong><span id="city-name"></span>,<span id="country-name"></span></strong>
+          </div>
+        </div>
+        <div class="search" role="search">
+          <label for="city-search" class="sr-only" style="position:absolute;left:-9999px">Search city</label>
+          <input type="text" id="search" placeholder="Search city or country..." autocomplete="off">
+          <button type="button" id="search-btn" aria-label="Search"><svg class="icon" aria-hidden="true">
+              <use href="#ic-search" />
+            </svg></button>
+        </div>
+      </header>
+
+      <!-- C. Overview -->
+      <section class="overview" aria-label="Weather overview">
+
+        <article class="current">
+          <div>
+            <p class="date" id="current-date"></p>
+            <p class="temp"><span id="temperature"></span></p>
+            <h1 id="weather-condition"></h1>
+            <p id="current-city" style="opacity:.85"></p>
+          </div>
+          <img src="" class="illus" id="weatherImg" alt="Weather condition">
+        </article>
+
+        <div class="forecast" id="weekly-forecast"></div>
+      </section>
+
+      <!-- D. Highlights -->
+      <section aria-labelledby="highlights-title">
+        <h2 class="section-title" id="highlights-title">Today's Highlights</h2>
+        <div class="highlights">
+          <article class="card hl hl--a"><span class="chip"><svg class="icon" aria-hidden="true">
+                <use href="#ic-thermo" />
+              </svg></span><span class="muted">Feels Like</span><span class="value" id="feels-like"></span><span
+              class="muted">Normal</span></article>
+          <article class="card hl hl--b"><span class="chip"><svg class="icon" aria-hidden="true">
+                <use href="#ic-wind" />
+              </svg></span><span class="muted">Wind Speed</span><span class="value" id="wind-speed"></span><span
+              class="muted">Moderate</span></article>
+          <article class="card hl hl--c"><span class="chip"><svg class="icon" aria-hidden="true">
+                <use href="#ic-rain" />
+              </svg></span><span class="muted">Rain Amount</span><span class="value" id="rain-amount"></span>
+          </article>
+          <article class="card hl hl--d"><span class="chip"><svg class="icon" aria-hidden="true">
+                <use href="#ic-drops" />
+              </svg></span><span class="muted">Humidity</span><span class="value" id="humidity"></span></article>
+          <article class="card hl hl--e"><span class="chip"><svg class="icon" aria-hidden="true">
+                <use href="#ic-sun" />
+              </svg></span><span class="muted">UV Index</span><span class="value" id="uv-index">0</span><span
+              class="muted">High</span></article>
+          <article class="card hl hl--f"><span class="chip"><svg class="icon" aria-hidden="true">
+                <use href="#ic-cloud" />
+              </svg></span><span class="muted">Cloud Cover</span><span class="value" id="cloud-cover"></span>
+          </article>
+        </div>
+      </section>
+
+      <!-- E. Temperature predictions -->
+      <section aria-labelledby="predictions-title">
+        <h2 class="section-title" id="predictions-title">Today's Temperature Predictions</h2>
+        <div class="timeline" id="hourly-forecast">
+          <!-- Hourly forecast will display here -->
+
+        </div>
+      </section>
+    </main>
+
+    <!-- F. Right panel -->
+
+    <aside class="panel" aria-label="Additional information">
+      <section>
+        <h2 class="section-title">Favorite Cities</h2>
+
+        <div class="cities" id="favorite-cities">
+
+          <a href="#" class="city city--ny">
+            <div>
+              <h3>New York</h3>
+              <small>United States · Loading...</small>
+            </div>
+            <span class="t">--°C</span>
+          </a>
+
+          <a href="#" class="city city--tk">
+            <div>
+              <h3>Tokyo</h3>
+              <small>Japan · Loading...</small>
+            </div>
+            <span class="t">--°C</span>
+          </a>
+
+          <a href="#" class="city city--ca">
+            <div>
+              <h3>Toronto</h3>
+              <small>Canada · Loading...</small>
+            </div>
+            <span class="t">--°C</span>
+          </a>
+
+        </div>
+      </section>
+
+
+      <section class="card sun-card" aria-label="Sunrise and sunset">
+        <h2 style="font-size:1.1rem">Sunrise &amp; Sunset</h2>
+        <div class="arc-wrap" aria-hidden="true">
+          <div class="arc"></div>
+          <div class="arc-sun"></div>
+          <div class="arc-base"></div>
+        </div>
+        <div class="sun-times">
+          <div><svg class="icon" aria-hidden="true">
+              <use href="#ic-sunrise" />
+            </svg><span><strong id="sunrise"> AM</strong><span class="muted">Sunrise</span></span></div>
+          <div><svg class="icon" aria-hidden="true">
+              <use href="#ic-sunset" />
+            </svg><span><strong id="sunset"> PM</strong><span class="muted">Sunset</span></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">More Details</h2>
+        <div class="extras">
+
+          <article class="card extra">
+            <span class="muted">Air Quality</span>
+            <strong id="air-quality"></strong>
+            <span class="badge" id="air-quality-status"></span>
+
+          </article>
+          <article class="card extra"><span class="muted">Visibility</span><strong id="visibility"> km</strong>
+          </article>
+          <article class="card extra"><span class="muted">Pressure</span><strong id="pressure"> hPa</strong>
+          </article>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="assets/js/script.js" defer></script>
+
+</body>
+
+</html>
